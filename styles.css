@@ -1,0 +1,66 @@
+/* Copyright 2026 Freddie Sparrow Limited
+   Licensed under the Apache License, Version 2.0. See LICENSE.
+   SPDX-License-Identifier: Apache-2.0 */
+/* Student CV Maker. System fonts and plain colours: restyle as you like. */
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f4;color:#222;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:focus-visible{outline:3px solid #1a4fa0;outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:32px 20px}
+h1{line-height:1.2;margin:0 0 8px}
+.lede{margin:0 0 24px}
+.skip{position:absolute;left:12px;top:-200px;padding:10px 14px;background:#fff;color:#222}
+.skip:focus{top:12px}
+
+/* form */
+.maker{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1000px){.maker{grid-template-columns:minmax(0,26rem) minmax(0,1fr)}}
+.maker-panel{background:#fff;border:1px solid #ccc;border-radius:6px;padding:20px}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+legend{font-weight:700;font-size:1.1rem;padding:0}
+label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #767676;border-radius:4px;padding:8px 10px}
+textarea{min-height:5.5rem;resize:vertical}
+.hint{color:#555;font-size:.9rem;margin:4px 0 0}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.entry{border:1px solid #ccc;border-radius:4px;padding:12px;margin:12px 0}
+.toolbar,.entry-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border:1px solid #1a4fa0;border-radius:4px;background:#1a4fa0;color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:#1a4fa0}
+.btn:hover{text-decoration:underline}
+.status{min-height:1.5em;color:#1d6b34}
+.status.bad{color:#b00020}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:5px}
+
+.credit{max-width:1200px;margin:0 auto;padding:0 20px 32px;color:#555;font-size:.9rem}
+.credit a{color:#1a4fa0}
+
+/* the CV, on screen and in print */
+.paper-wrap{overflow-x:auto}
+.paper{background:#fff;color:#222;width:100%;max-width:210mm;min-height:297mm;margin:0 auto;padding:16mm 15mm;border:1px solid #ccc;font-size:10.5pt;line-height:1.45;overflow-wrap:anywhere}
+.paper h1{font-size:22pt;margin:0 0 2pt}
+.paper h2{font-size:12pt;border-bottom:1pt solid #888;padding-bottom:2pt;margin:12pt 0 6pt}
+.paper p{margin:0 0 4pt;white-space:pre-line}
+.paper .headline{font-size:12pt}
+.paper .contact{display:flex;flex-wrap:wrap;gap:2pt 12pt;margin:0 0 10pt}
+.paper .item{margin:0 0 8pt;break-inside:avoid}
+.paper .item-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12pt;font-weight:700}
+.paper .item-top>:first-child{flex:1 1 12em;min-width:0}
+.paper .when{font-weight:400;max-width:100%}
+.paper ul{margin:3pt 0 0;padding-left:14pt}
+.paper .placeholder{color:#666;font-style:italic}
+.paper.compact{font-size:9.5pt;padding:12mm}
+.paper.compact h1{font-size:18pt}
+.paper.compact h2{margin:8pt 0 4pt}
+.paper.compact .item{margin-bottom:5pt}
+
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff}
+  .no-print,.skip,main>h1,main>.lede{display:none!important}
+  main{padding:0;max-width:none}
+  .maker{display:block}
+  .paper-wrap{overflow:visible}
+  .paper .placeholder{display:none}
+  .paper,.paper.compact{border:0;max-width:none;min-height:0;margin:0;padding:0}
+}

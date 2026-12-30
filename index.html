@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Copyright 2026 Freddie Sparrow Limited
+   Licensed under the Apache License, Version 2.0. See LICENSE.
+   SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student CV Maker</title>
+<meta name="description" content="Make a CV in your browser and save it as a PDF.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" tabindex="-1">
+<h1>Make your CV</h1>
+<p class="lede">Fill in the form and check the preview of your CV. This page has no code to send your CV anywhere. The website you are using may have its own privacy notice.</p>
+<div class="maker">
+  <div class="maker-panel no-print">
+    <div class="toolbar">
+      <button class="btn small" id="do-print" type="button">Print or save as PDF</button>
+      <button class="btn ghost small" id="do-text" type="button">Save as text</button>
+      <button class="btn ghost small" id="do-backup" type="button">Download backup</button>
+      <button class="btn ghost small" id="do-load" type="button">Load backup</button>
+      <input id="load-file" type="file" accept="application/json,.json" aria-label="Backup file" hidden>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <form id="cv-form" autocomplete="off">
+      <fieldset>
+        <legend>About you</legend>
+        <label for="f-name">Full name</label><input id="f-name" maxlength="80">
+        <label for="f-headline">One line about you</label><input id="f-headline" maxlength="120" placeholder="e.g. Office administrator seeking a full-time role">
+        <div class="row">
+          <div><label for="f-email">Email</label><input id="f-email" type="email" maxlength="120"></div>
+          <div><label for="f-phone">Phone</label><input id="f-phone" type="tel" maxlength="30"></div>
+        </div>
+        <label for="f-location">Town or city</label><input id="f-location" maxlength="60">
+        <label for="f-links">Links (one per line, optional)</label><textarea id="f-links" maxlength="300"></textarea>
+        <p class="hint">Only add contact details you are happy for an employer to see. They appear on the CV you print and in any text or backup file you save.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Profile</legend>
+        <label for="f-profile">A short summary (2 to 4 sentences)</label>
+        <textarea id="f-profile" maxlength="700"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Experience</legend>
+        <div id="list-experience"></div>
+        <button class="btn ghost small" id="add-experience" type="button">Add a job</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Education</legend>
+        <div id="list-education"></div>
+        <button class="btn ghost small" id="add-education" type="button">Add education</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Skills</legend>
+        <label for="f-skills">Skills (separate with commas)</label>
+        <textarea id="f-skills" maxlength="400"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>One more section (optional)</legend>
+        <label for="f-extraTitle">Heading</label><input id="f-extraTitle" maxlength="40">
+        <label for="f-extraText">Text</label><textarea id="f-extraText" maxlength="500"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Layout and privacy</legend>
+        <label for="f-template">Layout</label>
+        <select id="f-template"><option value="clean">Clean</option><option value="compact">Compact (fits more)</option></select>
+        <label class="check" for="remember"><input type="checkbox" id="remember"> Remember on this device, so my CV is here next time</label>
+        <p class="hint">While this is unticked, this page does not save your CV, but your browser may still keep some of what you typed. While it is ticked, your browser may still delete the saved copy, for example when a private window closes or if you do not visit for a while. Either way, download a backup before you close the page. On a shared computer, leave the box unticked, press &ldquo;Clear everything&rdquo; when you finish, close the browser, and delete any files you downloaded.</p>
+      </fieldset>
+
+      <div class="toolbar">
+        <button class="btn ghost small" id="do-sample" type="button">Show an example CV</button>
+        <button class="btn ghost small" id="do-clear" type="button">Clear everything</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="paper-wrap"><article id="paper" class="paper" aria-label="Your CV, as it will print"></article></div>
+</div>
+</main>
+<!-- If you host a public copy, use your own name and page title, say that you run
+     the site, and add your contact details and privacy notice here. Check that
+     every privacy statement on this page and in cv.js is true for your copy.
+     The credit below is appreciated but not required. -->
+<footer class="credit no-print">
+<p>This software is provided as is, without warranty, subject to applicable law. Check your CV before submitting it. Independently hosted versions are not operated or endorsed by Freddie Sparrow Limited.</p>
+<p><a href="https://github.com/freddiesparrowlimited/studentcvmakerpublic">Based on Student CV Maker by Freddie Sparrow Limited</a></p>
+</footer>
+<script src="cv.js" defer></script>
+</body>
+</html>
